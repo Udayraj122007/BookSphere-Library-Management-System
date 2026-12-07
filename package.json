@@ -1,0 +1,13 @@
+{
+  "name": "booksphere-library",
+  "version": "2.0.0",
+  "description": "BookSphere - College Library Management System with peer doubt-solving",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "license": "MIT"
+}

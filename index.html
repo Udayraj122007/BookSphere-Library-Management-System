@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookSphere | Library Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="extra.css">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+<!-- BookSphere PWA Settings -->
+<link rel="manifest" href="/manifest.webmanifest">
+
+<meta name="theme-color" content="#5b4bdb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BookSphere">
+
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+
+
+</head>
+
+<body>
+
+<!-- ================= LOGIN ================= -->
+
+<div id="login-screen" class="login-screen">
+
+    <div class="login-hero">
+            <img class="hero-logo" src="assets/logo-full.png" alt="BookSphere" width="430" height="425">
+            <p>Smart Library Management System — books, members and circulation in one place.</p>
+        </div>
+
+        <div class="login-box">
+
+        <img class="login-mark" src="assets/logo.png" alt="BookSphere" width="84" height="84">
+
+        <h1>Welcome back 👋</h1>
+            <p>Sign in to continue to your library</p>
+
+        <form id="login-form">
+
+            <label>Username / Roll Number</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter username"
+                required
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter password"
+                required
+            >
+
+            <div class="role-box">
+
+                <label>Login as</label>
+
+                <div class="roles">
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="role"
+                            value="admin"
+                            checked
+                        >
+                        👨‍💼 Admin
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="role"
+                            value="student"
+                        >
+                        👨‍🎓 Student
+                    </label>
+
+                </div>
+
+            </div>
+
+            <button type="submit" class="login-btn">
+                Login
+            </button>
+
+            <p id="login-error"></p>
+
+        </form>
+
+        <div class="demo">
+            Admin Login: <b>admin</b> / <b>admin123</b><br>
+            Student Password: <b>student123</b>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= APPLICATION ================= -->
+
+<div id="app" class="app hidden">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <img class="brand-logo" src="assets/logo.png" alt="BookSphere logo" width="46" height="46">
+
+            <div>
+                <h2>BookSphere</h2>
+                <span>Library Management</span>
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <button
+                class="nav-btn active"
+                data-section="dashboard"
+            >
+                📊 Dashboard
+            </button>
+
+            <button
+                class="nav-btn"
+                data-section="books"
+            >
+                📚 Books
+            </button>
+
+            <button
+                class="nav-btn"
+                data-section="members"
+            >
+                👨‍🎓 Members
+            </button>
+
+            <button
+                class="nav-btn"
+                data-section="circulation"
+            >
+                🔄 Circulation
+            </button>
+
+            <button
+                class="nav-btn"
+                data-section="doubts"
+            >
+                💬 Doubts
+            </button>
+
+            <button
+                class="nav-btn"
+                data-section="leaderboard"
+            >
+                🏆 Leaderboard
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <small>Smart Library System</small>
+
+            <button onclick="logout()" class="logout">
+                🚪 Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+
+                <h1 id="page-title">
+                    Dashboard
+                </h1>
+
+                <p id="page-subtitle">
+                    Welcome to your library management system
+                </p>
+
+            </div>
+
+            <div class="top-actions">
+
+                <button
+                    onclick="toggleTheme()"
+                    id="theme-btn"
+                >
+                    🌙
+                </button>
+
+                <div class="profile">
+                    <div class="profile-icon">A</div>
+
+                    <div>
+                        <b id="profile-name">Admin</b>
+                        <small id="profile-role">
+                            Administrator
+                        </small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section
+            id="dashboard"
+            class="section active"
+        >
+
+            <div class="heading">
+
+                <div>
+                    <h2>Welcome to BookSphere</h2>
+                    <p>Your smart library dashboard</p>
+                </div>
+
+            </div>
+
+
+            <div class="stats">
+
+                <div class="stat">
+                    <span>📚</span>
+                    <div>
+                        <small>Total Books</small>
+                        <h3 id="total-books">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <span>📖</span>
+                    <div>
+                        <small>Available Books</small>
+                        <h3 id="available-books">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <span>🔄</span>
+                    <div>
+                        <small>Issued Books</small>
+                        <h3 id="issued-books">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <span>👨‍🎓</span>
+                    <div>
+                        <small>Total Members</small>
+                        <h3 id="total-members">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <span>⚠️</span>
+                    <div>
+                        <small>Overdue Books</small>
+                        <h3 id="overdue-books">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <span>💰</span>
+                    <div>
+                        <small>Pending Fine</small>
+                        <h3 id="total-fine">₹0</h3>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+                <div class="panel">
+
+                    <div class="panel-title">
+
+                        <div>
+                            <h3>Recent Books</h3>
+                            <p>Recently added books</p>
+                        </div>
+
+                        <button
+                            onclick="showSection('books')"
+                            class="text-btn"
+                        >
+                            View All
+                        </button>
+
+                    </div>
+
+                    <div id="recent-books"></div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-title">
+
+                        <div>
+                            <h3>Quick Actions</h3>
+                            <p>Manage your library</p>
+                        </div>
+
+                    </div>
+
+                    <div class="quick-actions">
+
+                        <button onclick="openBookModal()">
+                            ➕ Add Book
+                        </button>
+
+                        <button onclick="openMemberModal()">
+                            👨‍🎓 Add Member
+                        </button>
+
+                        <button onclick="openIssueModal()">
+                            📤 Issue Book
+                        </button>
+
+                        <button onclick="showSection('circulation')">
+                            📥 Return Book
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= BOOKS ================= -->
+
+        <section id="books" class="section">
+
+            <div class="heading">
+
+                <div>
+                    <h2>Books</h2>
+                    <p>Manage all books in your library</p>
+                </div>
+
+                <button
+                    class="primary"
+                    onclick="openBookModal()"
+                >
+                    + Add Book
+                </button>
+
+            </div>
+
+
+            <div class="toolbar">
+
+                <input
+                    id="book-search"
+                    type="text"
+                    placeholder="🔍 Search books..."
+                    oninput="renderBooks()"
+                >
+
+                <select
+                    id="category-filter"
+                    onchange="renderBooks()"
+                >
+                    <option value="all">All Categories</option>
+                    <option>Programming</option>
+                    <option>Database</option>
+                    <option>Mathematics</option>
+                    <option>Science</option>
+                    <option>Other</option>
+                </select>
+
+            </div>
+
+
+            <div class="table-box">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Book</th>
+                            <th>Author</th>
+                            <th>Category</th>
+                            <th>Copies</th>
+                            <th>Rack</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="books-table"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= MEMBERS ================= -->
+
+        <section id="members" class="section">
+
+            <div class="heading">
+
+                <div>
+                    <h2>Members</h2>
+                    <p>Manage registered students</p>
+                </div>
+
+                <button
+                    class="primary"
+                    onclick="openMemberModal()"
+                >
+                    + Add Member
+                </button>
+
+            </div>
+
+
+            <div class="table-box">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Roll No.</th>
+                            <th>Branch</th>
+                            <th>Contact</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="members-table"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CIRCULATION ================= -->
+
+        <section id="circulation" class="section">
+
+            <div class="heading">
+
+                <div>
+                    <h2>Book Circulation</h2>
+                    <p>Issue and return books</p>
+                </div>
+
+                <button
+                    class="primary"
+                    onclick="openIssueModal()"
+                >
+                    + Issue Book
+                </button>
+
+            </div>
+
+
+            <div class="table-box">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Book</th>
+                            <th>Member</th>
+                            <th>Issue Date</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Fine</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="circulation-table"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= STUDENT ================= -->
+
+        <section
+            id="student-dashboard"
+            class="section"
+        >
+
+            <div class="heading">
+
+                <div>
+                    <h2>Student Dashboard</h2>
+                    <p id="student-welcome">
+                        Welcome student
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="stats">
+
+                <div class="stat">
+                    <span>📚</span>
+                    <div>
+                        <small>My Books</small>
+                        <h3 id="my-books">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <span>📅</span>
+                    <div>
+                        <small>Due Soon</small>
+                        <h3 id="my-due">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <span>💰</span>
+                    <div>
+                        <small>My Fine</small>
+                        <h3 id="my-fine">₹0</h3>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="panel-title">
+                    <div>
+                        <h3>📚 My Current Books</h3>
+                        <p>Books currently issued to you</p>
+                    </div>
+                </div>
+
+                <div id="my-books-list"></div>
+
+            </div>
+
+
+            <div class="panel student-library">
+
+                <div class="panel-title">
+
+                    <div>
+                        <h3>🔍 Browse Library</h3>
+                        <p>Search available books</p>
+                    </div>
+
+                </div>
+
+                <input
+                    id="student-search"
+                    class="search-input"
+                    placeholder="Search by title or author..."
+                >
+
+                <div id="student-available-books"></div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= DOUBTS ================= -->
+
+        <section id="doubts" class="section">
+
+            <div class="heading">
+                <div>
+                    <h2>Doubt Corner</h2>
+                    <p>Ask a doubt, or help your classmates and earn points</p>
+                </div>
+
+                <span id="ask-btn-wrap">
+                    <button class="primary" onclick="openAskModal()">+ Ask a Doubt</button>
+                </span>
+            </div>
+
+            <div class="toolbar">
+                <select id="doubt-subject-filter"></select>
+                <select id="doubt-branch-filter"></select>
+                <select id="doubt-status-filter">
+                    <option value="">All status</option>
+                    <option value="OPEN">Open</option>
+                    <option value="SOLVED">Solved</option>
+                </select>
+                <label class="mine-toggle">
+                    <input type="checkbox" id="doubt-mine-filter">
+                    My doubts
+                </label>
+            </div>
+
+            <div id="doubts-list"></div>
+
+        </section>
+
+
+        <!-- ================= LEADERBOARD ================= -->
+
+        <section id="leaderboard" class="section">
+
+            <div class="heading">
+                <div>
+                    <h2>Leaderboard</h2>
+                    <p>Rated answers give 1 to 10 points, and a best answer gives +5</p>
+                </div>
+            </div>
+
+            <div class="lb-tabs">
+                <button class="lb-tab active" data-period="week">This Week</button>
+                <button class="lb-tab" data-period="month">This Month</button>
+                <button class="lb-tab" data-period="all">All Time</button>
+            </div>
+
+            <div class="table-box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Student</th>
+                            <th>Branch</th>
+                            <th>Points</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-table"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ================= BOOK MODAL ================= -->
+
+<div id="book-modal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Add Book</h2>
+                <p>Add a new book</p>
+            </div>
+
+            <button onclick="closeModal('book-modal')">
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="book-form">
+
+            <label>Book Title</label>
+            <input id="book-title" required>
+
+            <label>Author</label>
+            <input id="book-author" required>
+
+            <label>Category</label>
+
+            <select id="book-category" required>
+
+                <option value="">
+                    Select Category
+                </option>
+
+                <option>Programming</option>
+                <option>Database</option>
+                <option>Mathematics</option>
+                <option>Science</option>
+                <option>Other</option>
+
+            </select>
+
+            <label>Copies</label>
+            <input
+                id="book-copies"
+                type="number"
+                min="1"
+                required
+            >
+
+            <label>Rack Number</label>
+            <input id="book-rack" required>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary"
+                    onclick="closeModal('book-modal')"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary"
+                >
+                    Add Book
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MEMBER MODAL ================= -->
+
+<div id="member-modal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Add Member</h2>
+                <p>Register a new student</p>
+            </div>
+
+            <button onclick="closeModal('member-modal')">
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="member-form">
+
+            <label>Student Name</label>
+            <input id="member-name" required>
+
+            <label>Roll Number</label>
+            <input id="member-roll" required>
+
+            <label>Branch</label>
+
+            <select id="member-branch" required>
+
+                <option value="">
+                    Select Branch
+                </option>
+
+                <option>CSE</option>
+                <option>CSE AI/ML</option>
+                <option>IT</option>
+                <option>ECE</option>
+                <option>Mechanical</option>
+                <option>Other</option>
+
+            </select>
+
+            <label>Contact</label>
+            <input id="member-contact" required>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary"
+                    onclick="closeModal('member-modal')"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary"
+                >
+                    Add Member
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= ISSUE MODAL ================= -->
+
+<div id="issue-modal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Issue Book</h2>
+                <p>Issue a book to a student</p>
+            </div>
+
+            <button onclick="closeModal('issue-modal')">
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="issue-form">
+
+            <label>Select Book</label>
+
+            <select id="issue-book" required>
+                <option value="">
+                    Select Book
+                </option>
+            </select>
+
+
+            <label>Select Member</label>
+
+            <select id="issue-member" required>
+                <option value="">
+                    Select Member
+                </option>
+            </select>
+
+
+            <label>Due Date</label>
+
+            <input
+                id="due-date"
+                type="date"
+                required
+            >
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary"
+                    onclick="closeModal('issue-modal')"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary"
+                >
+                    Issue Book
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= ASK DOUBT MODAL ================= -->
+
+<div id="ask-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div>
+                <h2>Ask a Doubt</h2>
+                <p>Your classmates from the library can help you</p>
+            </div>
+            <button onclick="closeModal('ask-modal')">×</button>
+        </div>
+
+        <form id="ask-form">
+            <label>Subject</label>
+            <select id="ask-subject" required></select>
+
+            <label>Title</label>
+            <input id="ask-title" required maxlength="150" placeholder="e.g. Recursion base case">
+
+            <label>Your question</label>
+            <textarea id="ask-body" rows="5" required maxlength="2000" placeholder="Describe what you tried and where you are stuck"></textarea>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary" onclick="closeModal('ask-modal')">Cancel</button>
+                <button type="submit" class="primary">Post Doubt</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- ================= DOUBT DETAIL MODAL ================= -->
+
+<div id="doubt-modal" class="modal">
+    <div class="modal-content wide">
+        <div class="modal-header">
+            <div>
+                <h2>Doubt</h2>
+                <p>Answers and ratings</p>
+            </div>
+            <button onclick="closeModal('doubt-modal')">×</button>
+        </div>
+        <div id="doubt-content"></div>
+    </div>
+</div>
+
+
+<script src="app.js"></script>
+
+
+<!-- BookSphere Service Worker -->
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js")
+        .then((registration) => {
+          console.log("BookSphere PWA Ready!", registration.scope);
+        })
+        .catch((error) => {
+          console.error("PWA Error:", error);
+        });
+    });
+  }
+</script>
+
+
+</body>
+</html>

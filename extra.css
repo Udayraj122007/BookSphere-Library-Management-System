@@ -1,0 +1,187 @@
+/* =====================================================
+   BOOKSPHERE - EXTRA STYLES (doubts, leaderboard, toast)
+   Loaded after style.css and uses its CSS variables
+===================================================== */
+
+.toast {
+    display: none;
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 6000;
+    max-width: 380px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: var(--green);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+}
+
+.toast.error { background: var(--red); }
+
+textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+    font-size: 14px;
+    background: var(--card);
+    color: var(--text);
+    resize: vertical;
+}
+
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(31, 111, 159, .12);
+}
+
+.modal-content.wide { max-width: 720px; }
+
+.hint {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 16px;
+}
+
+.chip {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: var(--soft);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.chip.mine { background: rgba(176, 137, 104, .2); color: var(--accent); }
+.chip.best-chip { background: rgba(245, 158, 11, .18); color: #b45309; }
+
+.mine-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+}
+
+.mine-toggle input { width: auto; }
+
+/* ---------- Doubt cards ---------- */
+
+.doubt-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: .2s;
+}
+
+.doubt-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+
+.doubt-card h3 { font-size: 17px; margin: 10px 0 6px; }
+
+.doubt-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.doubt-meta { color: var(--muted); font-size: 13px; }
+
+/* ---------- Doubt detail ---------- */
+
+.doubt-detail h3 { font-size: 20px; margin: 12px 0 6px; }
+
+.question-body {
+    white-space: pre-wrap;
+    margin: 14px 0 22px;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--soft);
+    line-height: 1.6;
+}
+
+.answers-title { margin: 6px 0 12px; font-size: 16px; }
+
+.answer-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--card);
+}
+
+.answer-card.best {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, .15);
+}
+
+.answer-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.answer-head small { color: var(--muted); }
+
+.answer-body { white-space: pre-wrap; margin: 10px 0; line-height: 1.6; }
+
+.answer-foot { display: flex; flex-direction: column; gap: 10px; }
+
+.stars { color: #f59e0b; font-weight: 700; font-size: 14px; }
+
+.rate-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+.star-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.star-btn:hover { border-color: #f59e0b; color: #b45309; }
+.star-btn.on { background: #f59e0b; border-color: #f59e0b; color: #fff; }
+
+.action-btn:disabled { opacity: .55; cursor: default; }
+
+.answer-form { margin-top: 18px; display: flex; flex-direction: column; }
+.answer-form label { font-size: 13px; font-weight: 600; margin: 12px 0 7px; }
+
+/* ---------- Leaderboard ---------- */
+
+.lb-tabs { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+
+.lb-tab {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 10px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.lb-tab.active { background: var(--grad); color: #fff; border-color: transparent; }
+
+.me-row td { background: var(--soft); font-weight: 600; }
+
+/* ---------- AI answer check ---------- */
+
+.ai-box {
+    margin: 10px 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    background: var(--soft);
+    border-left: 4px solid var(--primary);
+}
+
+.ai-box.correct { border-color: var(--green); }
+.ai-box.partially_correct { border-color: var(--orange); }
+.ai-box.incorrect { border-color: var(--red); }
+.ai-box.pending, .ai-box.failed { border-color: var(--muted); color: var(--muted); }
+
+.ai-reason { margin-top: 4px; color: var(--muted); }
+
+.star-btn.suggested { box-shadow: 0 0 0 2px #2a9d8f; }
